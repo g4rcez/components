@@ -37,6 +37,11 @@ Testing is primarily focused on `packages/lib`.
   `pnpm --filter @g4rcez/components test <path-to-file>`
   Example: `pnpm --filter @g4rcez/components test tests/modal.test.tsx`
 
+### Build & dev server
+
+- After a dependency bump (TypeScript, zod, Node), run the full build and restart the dev server before you say it works. A running dev server keeps the old version loaded.
+- `tests/package-types.test.ts` and `tests/css-sourcemaps.test.ts` read the built `dist` files. Run the library build before them.
+
 ## 3. Code Style & Conventions
 
 ### File Organization
