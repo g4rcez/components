@@ -27,9 +27,19 @@
     border-block-end: var(--var-table-cell-border) solid var(--var-table-border);
 }
 
+/* Below 768px there is no header, so the first group title follows the corners of the viewport frame. */
+tr:first-child > .__table-root__group-title {
+    border-start-start-radius: var(--var-table-rounded, calc(var(--var-radius-base) * 0.75));
+    border-start-end-radius: var(--var-table-rounded, calc(var(--var-radius-base) * 0.75));
+}
+
 @media (min-width: 768px) {
     .__table-root__group-title {
         display: table-cell;
+    }
+
+    tr:first-child > .__table-root__group-title {
+        border-radius: 0;
     }
 }
 
@@ -79,7 +89,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-block-start: var(--var-table-filter-delete-control-margin-block-start, calc( var(--var-spacing-base) * 1.25 ));
+    margin-block-start: var(--var-table-filter-delete-control-margin-block-start, calc(var(--var-spacing-base) * 1.25));
 }
 
 .__table-filter__danger-icon,
@@ -103,7 +113,7 @@
 }
 
 .__table-filter__inline-delete-button {
-    margin-block-start: var(--var-table-filter-inline-delete-margin-block-start, calc( var(--var-spacing-base) * 1 ));
+    margin-block-start: var(--var-table-filter-inline-delete-margin-block-start, calc(var(--var-spacing-base) * 1));
 }
 
 /* group */
@@ -227,13 +237,19 @@
     flex-direction: column;
     align-items: flex-start;
     gap: calc(var(--var-spacing-base) * 0.25);
+    max-inline-size: 100%;
     border: 0 solid var(--var-table-border);
-    padding: var(--var-table-cell-padding, calc(var(--var-spacing-base) * 0.75));
+    padding-block: calc(var(--var-table-cell-padding, calc(var(--var-spacing-base) * 0.75)) * 0.5);
+    padding-inline: var(--var-table-cell-padding, calc(var(--var-spacing-base) * 0.75));
+    overflow-wrap: anywhere;
 }
 
 @media (min-width: 768px) {
     .__table-row__cell {
         display: table-cell;
+        max-inline-size: none;
+        padding: var(--var-table-cell-padding, calc(var(--var-spacing-base) * 0.75));
+        overflow-wrap: normal;
         block-size: var(--var-table-row-block-size, calc(var(--var-spacing-base) * 2.75));
         vertical-align: middle;
         border-block-end-width: var(--var-table-cell-border);
@@ -303,7 +319,7 @@
 }
 
 .__table-head__properties-trigger {
-    min-block-size: var(--var-table-properties-trigger-min-block-size, calc( var(--var-spacing-base) * 2.75 ));
+    min-block-size: var(--var-table-properties-trigger-min-block-size, calc(var(--var-spacing-base) * 2.75));
     cursor: pointer;
 }
 
@@ -321,7 +337,7 @@
 .__table-head__properties-list {
     padding-top: var(--var-spacing-base);
     border-top: 1px solid var(--var-color-border);
-    min-inline-size: var(--var-table-properties-list-min-inline-size, calc( var(--var-spacing-base) * 14 ));
+    min-inline-size: var(--var-table-properties-list-min-inline-size, calc(var(--var-spacing-base) * 14));
 }
 
 .__table-head__properties-list > :not([hidden]) ~ :not([hidden]) {
@@ -407,7 +423,7 @@
 }
 
 .__table-head__filter-item {
-    margin-block: var(--var-table-head-filter-item-margin-block, calc( var(--var-spacing-base) * 0.25 ));
+    margin-block: var(--var-table-head-filter-item-margin-block, calc(var(--var-spacing-base) * 0.25));
 }
 
 .__table-head__add-filter-button {
@@ -519,6 +535,19 @@
     margin-inline: auto;
 }
 
+/* Below 768px the checkbox lines up with the labels and values under it. */
+@media (max-width: 767.98px) {
+    .__table-row__selection-cell {
+        inline-size: auto;
+        padding-inline: var(--var-table-cell-padding, calc(var(--var-spacing-base) * 0.75));
+    }
+
+    .__table-row__selection-control {
+        justify-content: flex-start;
+        margin-inline: 0;
+    }
+}
+
 /* Beats the checkbox size variant (`--size-big`), so the target size decides how tall the checkbox makes the row. */
 .__table-row__selection-cell .__table-row__selection-control.__checkbox__label,
 .__table-head__selection-cell .__table-head__selection-control.__checkbox__label {
@@ -532,9 +561,16 @@
     align-items: center;
     justify-content: center;
     gap: var(--var-table-pagination-gap, calc(var(--var-spacing-base) * 1));
-    border-block-start-color: var(--var-color-muted);
+    border: 0 solid var(--var-table-border);
+    border-block-start-width: var(--var-table-cell-border);
     padding: var(--var-table-pagination-padding, calc(var(--var-spacing-base) * 0.75));
     font-size: var(--var-typography-sm);
+}
+
+@media (min-width: 768px) {
+    .__table-pagination__root {
+        border-block-start-width: 0;
+    }
 }
 
 @media (min-width: 1024px) {
@@ -558,8 +594,8 @@
 .__table-pagination__page-link {
     cursor: pointer;
     border-block-end-width: var(--var-table-pagination-item-border-width);
-    padding-block: var(--var-table-pagination-item-padding-block, calc( var(--var-spacing-base) * 0.25 ));
-    padding-inline: var(--var-table-pagination-item-padding-inline, calc( var(--var-spacing-base) * 0.75 ));
+    padding-block: var(--var-table-pagination-item-padding-block, calc(var(--var-spacing-base) * 0.25));
+    padding-inline: var(--var-table-pagination-item-padding-inline, calc(var(--var-spacing-base) * 0.75));
     transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
     transition-duration: var(--var-table-pagination-item-transition-duration);
     transition-timing-function: var(--var-table-pagination-item-transition-timing);
@@ -713,12 +749,6 @@
 }
 
 /* inner-table */
-.__table-inner-table__body > :not([hidden]) ~ :not([hidden]) {
-    border-block-start-width: var(--var-table-cell-border);
-    border-block-start-style: solid;
-    border-block-start-color: var(--var-table-border);
-}
-
 .__table-inner-table__table {
     width: 100%;
     table-layout: fixed;
@@ -748,8 +778,14 @@
     height: fit-content;
     justify-content: center;
     gap: var(--var-table-row-gap, calc(var(--var-spacing-base) * 0.25));
+    padding-block-start: var(--var-table-cell-padding, calc(var(--var-spacing-base) * 0.75));
     padding-block-end: var(--var-table-row-padding-block-end, calc(var(--var-spacing-base) * 1));
     border-block-end: var(--var-table-cell-border) solid var(--var-table-border);
+}
+
+/* The viewport frame already closes the last row. */
+.__table-inner-table__row:last-child {
+    border-block-end-width: 0;
 }
 
 @media (min-width: 768px) {
@@ -812,8 +848,15 @@
     flex-direction: column;
     width: 100%;
     white-space: nowrap;
+    border: var(--var-table-cell-border) solid var(--var-table-border);
     border-radius: var(--var-table-rounded, calc(var(--var-radius-base) * 0.75));
     background-color: var(--var-table-background);
+}
+
+@media (min-width: 768px) {
+    .__table-inner-table__viewport {
+        border-width: 0;
+    }
 }
 
 .__table-inner-table__sentinel {
